@@ -4,4 +4,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # Add the package ecosystem of this repository (npm, pip, gomod, ...) below.
+    commit-message:
+      prefix: ci
+  # Add the package ecosystem of this repository (npm, pip, gomod, ...) below,
+  # with commit-message: { prefix: "fix(deps)", prefix-development: "chore(deps)" }.
