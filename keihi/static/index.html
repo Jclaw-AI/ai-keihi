@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ai-keihi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css?v=0.1.0">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="mark">経</span> <span data-i18n="app">ai-keihi</span></a>
+    <span id="ai-badge" class="badge"></span>
+    <div class="spacer"></div>
+    <button id="lang" class="ghost" type="button">English</button>
+  </header>
+
+  <main id="view"></main>
+
+  <!-- expense editor -->
+  <dialog id="expense-dialog">
+    <form id="expense-form" method="dialog">
+      <div class="dlg-head">
+        <h2 id="expense-title" data-i18n="addExpense"></h2>
+        <button type="button" class="ghost close" data-close aria-label="close">×</button>
+      </div>
+      <div class="dlg-body">
+        <section class="receipt-pane">
+          <label class="drop" id="drop">
+            <input type="file" id="receipt-input" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+            <div id="receipt-preview" class="preview"></div>
+            <span id="drop-hint" data-i18n="dropHint"></span>
+          </label>
+          <p id="ai-status" class="ai-status" role="status"></p>
+        </section>
+        <section class="fields">
+          <div class="row2">
+            <label><span data-i18n="date"></span><input type="date" name="date" required></label>
+            <label><span data-i18n="account"></span><select name="account_title"></select></label>
+          </div>
+          <label><span data-i18n="vendor"></span><input name="vendor" maxlength="200"></label>
+          <label><span data-i18n="description"></span><input name="description" maxlength="500"></label>
+          <div class="row3">
+            <label><span data-i18n="amount"></span><input name="amount" type="number" min="0" step="any" required inputmode="decimal"></label>
+            <label><span data-i18n="currency"></span><select name="currency"></select></label>
+            <label class="rate-field"><span data-i18n="rate"></span>
+              <span class="inline"><input name="rate" type="number" min="0" step="any"><button type="button" id="fetch-rate" class="ghost small" data-i18n="fetchRate"></button></span>
+            </label>
+          </div>
+          <p id="jpy-preview" class="muted"></p>
+          <div class="row2">
+            <label><span data-i18n="tax10"></span><input name="tax_10" type="number" min="0" step="1"></label>
+            <label><span data-i18n="tax8"></span><input name="tax_8" type="number" min="0" step="1"></label>
+          </div>
+          <div class="row2">
+            <label><span data-i18n="invoice"></span><input name="invoice_number" placeholder="T1234567890123" maxlength="20" autocomplete="off"></label>
+            <label><span data-i18n="payment"></span><select name="payment_method"></select></label>
+          </div>
+          <p id="invoice-hint" class="muted small"></p>
+          <label><span data-i18n="note"></span><textarea name="note" rows="2" maxlength="2000"></textarea></label>
+          <p id="form-error" class="error" role="alert"></p>
+        </section>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="ghost" data-close data-i18n="cancel"></button>
+        <button type="submit" class="primary" id="save-expense" data-i18n="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- report editor -->
+  <dialog id="report-dialog">
+    <form id="report-form" method="dialog">
+      <div class="dlg-head">
+        <h2 id="report-dialog-title" data-i18n="newReport"></h2>
+        <button type="button" class="ghost close" data-close aria-label="close">×</button>
+      </div>
+      <div class="dlg-body single">
+        <label><span data-i18n="title"></span><input name="title" required maxlength="200"></label>
+        <div class="row2">
+          <label><span data-i18n="applicant"></span><input name="applicant" maxlength="100"></label>
+          <label><span data-i18n="department"></span><input name="department" maxlength="100"></label>
+        </div>
+        <label><span data-i18n="period"></span><input name="period" type="month"></label>
+        <label><span data-i18n="note"></span><textarea name="note" rows="2" maxlength="2000"></textarea></label>
+        <p class="error" role="alert"></p>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="ghost" data-close data-i18n="cancel"></button>
+        <button type="submit" class="primary" data-i18n="save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    <a href="https://github.com/Jclaw-AI/ai-keihi" target="_blank" rel="noopener">ai-keihi</a>
+    · <a href="https://jclawai.net" target="_blank" rel="noopener">JClawAI</a>
+    · Powered by <a href="https://apirouter.jp/register?utm_source=app&utm_medium=footer&utm_campaign=ai-keihi" target="_blank" rel="noopener">APIRouter</a>
+  </footer>
+  <script src="/static/i18n.js?v=0.1.0"></script>
+  <script src="/static/app.js?v=0.1.0"></script>
+</body>
+</html>

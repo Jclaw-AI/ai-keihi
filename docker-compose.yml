@@ -1,0 +1,12 @@
+services:
+  ai-keihi:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      # Only reachable from this machine. Set KEIHI_PASSWORD before exposing it further.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
